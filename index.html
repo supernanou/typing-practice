@@ -3,161 +3,378 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Typing practice</title>
-<meta name="claude:search" content="A bright, kid-friendly typing practice page. A sentence appears in big letters and each letter turns green or red as you type it, with speed in words per minute, accuracy and stars shown after every sentence. Six levels go from home-row letters to silly sentences, alphabet sentences, punctuation and a short paragraph, and you can add your own sentences. Similar to a typing tutor or typing speed test.">
+<title>Typing Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Atkinson+Hyperlegible+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17153b);--card:light-dark(#fffdf5,#232058);--ink:light-dark(#1b1940,#f6f3ff);--soft:light-dark(#6b6790,#aaa5d6);--ok:light-dark(#0f8a4f,#4ee59a);--bad:light-dark(#e23d4b,#ff6b78);--acc:light-dark(#3b2bd9,#ffd23f);--accInk:light-dark(#fff,#17153b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17153b);--card:light-dark(#fffdf5,#232058);--ink:light-dark(#1b1940,#f6f3ff);--soft:light-dark(#6b6790,#aaa5d6);--ok:light-dark(#0f8a4f,#4ee59a);--bad:#e23d4b;--acc:light-dark(#3b2bd9,#ffd23f);--accInk:light-dark(#fff,#17153b);--key:light-dark(#efeadb,#2f2b6e)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:4px 0 14px;font-weight:600}
-.levels{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.levels button,.btn{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.levels button[aria-pressed=true],.btn.main{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
-button:focus-visible,textarea:focus-visible{outline:3px solid var(--bad);outline-offset:3px}
-.board{background:var(--card);border-radius:28px;padding:clamp(20px,4vw,44px);box-shadow:0 10px 0 rgba(0,0,0,.15);cursor:text;position:relative}
-.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--soft);font-size:15px;margin-bottom:14px}
-#text{font:500 clamp(24px,4.4vw,40px)/1.6 "Atkinson Hyperlegible Mono",ui-monospace,monospace;word-break:normal;overflow-wrap:break-word;letter-spacing:.02em;min-height:3.2em}
-#text span{border-radius:6px;transition:background .1s}
-#text .ok{color:var(--ok)}
-#text .bad{color:#fff;background:var(--bad)}
-#text .todo{color:var(--soft)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:1040px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:4px 0;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:500}
+.tabs,.levels{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit}
+.tabs button,.levels button,.btn{font-weight:500;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true],.levels button[aria-pressed=true],.btn.main{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.levels button small{opacity:.8;margin-left:4px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--bad);outline-offset:3px}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,3.5vw,36px);box-shadow:0 8px 0 rgba(0,0,0,.14);margin-bottom:16px}
+.board{cursor:text;position:relative}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.mascot{width:72px;height:72px;flex:none}
+.bubble{background:var(--key);border-radius:18px;padding:10px 16px;font-weight:500;position:relative}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:var(--key)}
+.meta{margin-left:auto;color:var(--soft);font-size:14px;text-align:right}
+#text{font:500 clamp(24px,4.4vw,40px)/1.6 "Atkinson Hyperlegible Mono",ui-monospace,monospace;letter-spacing:.02em;min-height:3.2em}
+#text span{border-radius:6px}
+#text .ok{color:var(--ok)}#text .bad{color:#fff;background:var(--bad)}#text .todo{color:var(--soft)}
 #text .cur{background:var(--acc);color:var(--accInk);animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.55}}
-@media(prefers-reduced-motion:reduce){#text .cur{animation:none}}
 #hidden{position:absolute;opacity:0;left:0;top:0;width:1px;height:1px;font-size:16px}
-.hint{margin-top:14px;color:var(--soft);font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.stat{background:var(--card);border-radius:20px;padding:14px 16px}
-.stat b{display:block;font-size:clamp(26px,5vw,38px);line-height:1.1;font-weight:600}
-.stat span{color:var(--soft);font-size:14px}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.done{display:none;margin-top:18px;align-items:center;gap:12px;flex-wrap:wrap}
+.hint{color:var(--soft);font-size:15px;margin-top:8px}
+.hint b{color:var(--ink)}
+.done{display:none;margin-top:14px;align-items:center;gap:12px;flex-wrap:wrap}
 .done.show{display:flex}
-.stars{font-size:34px;letter-spacing:4px;color:var(--acc)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-details{margin-top:22px;background:var(--card);border-radius:20px;padding:14px 18px}
-summary{cursor:pointer;font-weight:500;min-height:30px}
-textarea{width:100%;font:16px/1.5 Fredoka,system-ui,sans-serif;border-radius:14px;border:2px solid var(--soft);padding:10px;margin:10px 0;background:transparent;color:var(--ink)}
+.stars{font-size:34px;letter-spacing:4px;color:#f5a400}
+.kb{display:grid;gap:6px;user-select:none}
+.kr{display:flex;gap:6px;justify-content:center}
+.k{flex:1 1 0;max-width:58px;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:600 clamp(11px,2.2vw,18px)/1 Fredoka,sans-serif;color:#1b1940;opacity:.8;position:relative;transition:transform .08s}
+.k.wide{max-width:110px;flex-grow:1.8;aspect-ratio:auto}
+.k.space{max-width:380px;flex-grow:7;aspect-ratio:auto;height:clamp(28px,5vw,52px)}
+.k.bump::after{content:"";position:absolute;bottom:18%;width:30%;height:3px;border-radius:2px;background:#1b1940}
+.k.next{opacity:1;outline:4px solid var(--ink);transform:scale(1.12);z-index:1;animation:bob .9s infinite}
+.k.hit{transform:scale(.9)}
+@keyframes bob{50%{transform:scale(1.2)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:13px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border-radius:20px;padding:12px 16px}
+.stat b{display:block;font-size:clamp(24px,5vw,36px);line-height:1.1;font-weight:600}
+.stat span{color:var(--soft);font-size:14px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.k{border-radius:6px}.kb,.kr{gap:3px}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.sky{position:relative;height:min(60vh,440px);border-radius:22px;overflow:hidden;background:linear-gradient(light-dark(#8fd3ff,#26236a),light-dark(#d8f1ff,#3a3590))}
+.balloon{position:absolute;width:96px;height:112px;border-radius:50% 50% 46% 46%;display:grid;place-items:center;font:600 17px/1 Fredoka,sans-serif;color:#1b1940;box-shadow:inset -10px -12px 0 rgba(0,0,0,.08)}
+.balloon::after{content:"";position:absolute;top:100%;left:50%;width:2px;height:40px;background:rgba(0,0,0,.3)}
+.balloon.match{outline:4px solid var(--ink)}
+.balloon.pop{animation:pop .25s forwards}
+@keyframes pop{to{transform:scale(1.6);opacity:0}}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.overlay div{background:var(--card);border-radius:22px;padding:22px 28px;max-width:420px}
+#gin{width:100%;max-width:420px;font:500 22px Fredoka,sans-serif;padding:10px 16px;border-radius:14px;border:3px solid var(--ink);background:var(--card);color:var(--ink)}
+.hud{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:20px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--key)}
+th{color:var(--soft);font-weight:500;font-size:14px}
+.bar{height:14px;background:var(--key);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#f5a400;border-radius:8px}
+.lv{display:grid;grid-template-columns:9em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+input[type=text],textarea{font:16px Fredoka,sans-serif;border-radius:12px;border:2px solid var(--soft);padding:10px;background:transparent;color:var(--ink)}
+textarea{width:100%;margin:10px 0}
+.conf{position:fixed;top:-20px;width:10px;height:16px;border-radius:3px;z-index:9;animation:fall 1.8s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<h1>Typing practice</h1>
-<div class="levels" id="levels" role="group" aria-label="Choose a level"></div>
-
-<div class="board" id="board">
-  <div class="meta"><span id="lvlName"></span><span id="count"></span></div>
-  <div id="text" aria-live="polite"></div>
-  <textarea id="hidden" aria-label="Type the sentence here" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
-  <div class="hint" id="hint">Click here and start typing. The timer starts on your first key.</div>
-  <div class="done" id="done">
-    <span class="stars" id="stars"></span>
-    <span id="msg"></span>
-    <button class="btn main" id="next">Next sentence →</button>
-    <button class="btn" id="again">Try again</button>
+<header>
+  <h1>Typing Quest</h1>
+  <div class="row" style="margin:0">
+    <span class="pill" id="hello">Hi, player!</span>
+    <span class="pill">★ <b id="totalStars">0</b></span>
+    <button class="btn" id="sound" aria-pressed="true">Sound on</button>
   </div>
-</div>
+</header>
 
-<div class="stats">
-  <div class="stat"><b id="wpm">0</b><span>words per minute</span></div>
-  <div class="stat"><b id="acc">100%</b><span>accuracy</span></div>
-  <div class="stat"><b id="time">0s</b><span>time</span></div>
-  <div class="stat"><b id="best">–</b><span>best speed today</span></div>
-</div>
+<nav class="tabs" id="tabs">
+  <button data-t="practice" aria-pressed="true">Lessons</button>
+  <button data-t="game" aria-pressed="false">Balloon pop game</button>
+  <button data-t="progress" aria-pressed="false">My progress</button>
+</nav>
 
-<div class="row">
-  <button class="btn" id="prev">← Previous</button>
-  <button class="btn" id="skip">Skip →</button>
-  <button class="btn" id="shuffle">Random sentence</button>
-</div>
+<!-- LESSONS -->
+<section id="practice">
+  <div class="levels" id="levels" aria-label="Choose a lesson"></div>
+  <div class="card board" id="board">
+    <div class="top">
+      <svg class="mascot" id="mascot" viewBox="0 -8 100 108" aria-hidden="true">
+        <path d="M50 8c26 0 42 20 42 46 0 24-18 38-42 38S8 78 8 54C8 28 24 8 50 8z" fill="#ff8a5c"/>
+        <path d="M30 14l-6-12M70 14l6-12" stroke="#ff8a5c" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="24" cy="2" r="5" fill="#3b2bd9"/><circle cx="76" cy="2" r="5" fill="#3b2bd9"/>
+        <circle cx="36" cy="46" r="11" fill="#fff"/><circle cx="64" cy="46" r="11" fill="#fff"/>
+        <circle id="eyeL" cx="38" cy="47" r="5" fill="#1b1940"/><circle id="eyeR" cx="66" cy="47" r="5" fill="#1b1940"/>
+        <path id="mHappy" d="M36 66q14 14 28 0" stroke="#1b1940" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path id="mOh" d="M50 64a6 7 0 1 0 0.1 0z" fill="#1b1940" hidden/>
+        <path id="mSad" d="M38 72q12-10 24 0" stroke="#1b1940" stroke-width="5" fill="none" stroke-linecap="round" hidden/>
+      </svg>
+      <div class="bubble" id="say">Hi! I'm Bloop. Put your fingers on the keyboard and let's go!</div>
+      <div class="meta"><div id="lvlName"></div><div id="count"></div></div>
+    </div>
+    <div id="text" aria-live="polite"></div>
+    <textarea id="hidden" aria-label="Type the sentence here" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+    <div class="hint" id="hint"></div>
+    <div class="done" id="done">
+      <span class="stars" id="stars"></span>
+      <button class="btn main" id="next">Next →</button>
+      <button class="btn" id="again">Try again</button>
+      <span class="hint" style="margin:0">or press Enter</span>
+    </div>
+  </div>
 
-<details>
-  <summary>Add your own sentences</summary>
-  <p style="margin:8px 0 0;color:var(--soft);font-size:15px">Write one sentence per line. They appear under “My sentences”.</p>
-  <textarea id="custom" rows="4" placeholder="The purple dragon ate ten pizzas."></textarea>
-  <button class="btn main" id="saveCustom">Use my sentences</button>
-</details>
+  <div class="card">
+    <div class="kb" id="kb"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="wpm">0</b><span>words per minute</span></div>
+    <div class="stat"><b id="acc">100%</b><span>accuracy</span></div>
+    <div class="stat"><b id="streak">0</b><span>keys in a row</span></div>
+    <div class="stat"><b id="best">–</b><span>best speed</span></div>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="prev">← Back</button>
+    <button class="btn" id="skip">Skip →</button>
+    <label class="btn" style="display:inline-flex;align-items:center;gap:8px"><input type="checkbox" id="showKb" checked> Show keyboard</label>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" hidden>
+  <div class="hud"><span>Score: <b id="gScore">0</b></span><span>Time: <b id="gTime">60</b>s</span><span>Lives: <b id="gLives">♥♥♥</b></span><span>Best: <b id="gBest">0</b></span></div>
+  <div class="sky" id="sky">
+    <div class="overlay" id="gOver"><div>
+      <h2 style="margin:0 0 6px;font-size:30px" id="gTitle">Balloon pop!</h2>
+      <p id="gMsg" style="margin:0 0 14px">Type the word on a balloon and press nothing else – it pops by itself! Don't let 3 balloons fly away.</p>
+      <button class="btn main" id="gStart">Start game</button>
+    </div></div>
+  </div>
+  <div class="row"><input type="text" id="gin" placeholder="Type a word here…" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Type balloon words"></div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" hidden>
+  <div class="card">
+    <h2 style="margin:0 0 10px">Player</h2>
+    <div class="row" style="margin:0"><input type="text" id="pname" placeholder="Your name" maxlength="20" aria-label="Your name"></div>
+  </div>
+  <div class="stats" style="margin-bottom:16px">
+    <div class="stat"><b id="pStars">0</b><span>stars</span></div>
+    <div class="stat"><b id="pBest">–</b><span>best speed (wpm)</span></div>
+    <div class="stat"><b id="pDone">0</b><span>sentences typed</span></div>
+    <div class="stat"><b id="pGame">0</b><span>balloon best</span></div>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 10px">Stars per lesson</h2>
+    <div id="pLevels"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 10px">Speed by day</h2>
+    <div id="pHist"></div>
+  </div>
+  <div class="card">
+    <details>
+      <summary style="cursor:pointer;font-weight:500">Add your own sentences</summary>
+      <p class="hint">One sentence per line. They show up as the “My sentences” lesson.</p>
+      <textarea id="custom" rows="4" placeholder="The purple dragon ate ten pizzas."></textarea>
+      <button class="btn main" id="saveCustom">Save my sentences</button>
+    </details>
+    <div class="row">
+      <button class="btn" id="resetBtn">Reset all progress</button>
+      <span id="resetAsk" hidden>Are you sure? <button class="btn main" id="resetYes">Yes, reset</button> <button class="btn" id="resetNo">No</button></span>
+    </div>
+  </div>
+</section>
 </main>
 
 <script>
 {
 const LEVELS=[
- {name:"1 · Home row",s:["a sad lad","ask dad","a fall","all lads ask dad","a sad dad falls","dad asks a lass","flash all jars","salad has a dash of salt"]},
- {name:"2 · Easy",s:["I like to play games.","The cat is on the mat.","My dog can run fast.","We went to the park today.","I have a red bike.","The sun is hot and bright.","Can you see the big tree?","My mum makes the best pizza."]},
- {name:"3 · Silly",s:["The purple dragon ate ten pizzas.","A monkey stole my left sock.","My teacher is secretly a robot.","The banana slipped on a banana.","A giant frog is playing football.","Grandma can do a backflip on her bike.","My cat wants to be a famous singer.","The shark was afraid of the little fish."]},
- {name:"4 · Every letter",s:["The quick brown fox jumps over the lazy dog.","Pack my box with five dozen jugs.","How vexingly quick daft zebras jump!","Jackdaws love my big sphinx of quartz.","The five boxing wizards jump quickly."]},
- {name:"5 · Punctuation",s:["On Monday, I ate 3 apples and 2 bananas.","Wow! Did you see that?","\"Hello,\" said the alien. \"Take me to your leader!\"","I scored 10 goals, but Sam scored 12.","My birthday is on the 5th of June.","Is it 7:30 already? I'm late!","We need eggs, milk, bread and cheese."]},
- {name:"6 · Paragraph",s:["Last Saturday, my friend and I built a huge cardboard rocket. We painted it blue and silver and added a big red button. When we pressed it, nothing happened, but we pretended we flew to Mars anyway. On Mars, we met a friendly alien named Zog who loved ice cream."]},
- {name:"My sentences",s:[]}
+ {name:"Home row",tip:"Fingers on A S D F and J K L ; – feel the bumps on F and J!",s:["fff jjj fff jjj","ddd kkk ddd kkk","sss lll sss lll","aaa ;;; aaa ;;;","asdf jkl; asdf jkl;","a sad lad","ask dad","all lads ask dad","a sad dad falls","flash all jars"]},
+ {name:"Top row",tip:"Reach up from the home row, then go back home.",s:["eee iii eee iii","rrr uuu rrr uuu","ttt yyy ttt yyy","www ooo qqq ppp","we try","your top pet","write it out","a pretty purple tree","we are your toy robots"]},
+ {name:"Bottom row",tip:"Reach down, then go back home.",s:["vvv mmm vvv mmm","ccc nnn bbb","xxx zzz xxx zzz","a big cave","my box can zoom","seven brave zebras","the cat ran up the moon"]},
+ {name:"Easy",tip:"Hold Shift with your other hand for capitals.",s:["I like to play games.","The cat is on the mat.","My dog can run fast.","We went to the park today.","I have a red bike.","Can you see the big tree?","My mum makes the best pizza."]},
+ {name:"Silly",tip:"Go slow and steady – speed comes later!",s:["The purple dragon ate ten pizzas.","A monkey stole my left sock.","My teacher is secretly a robot.","The banana slipped on a banana.","A giant frog is playing football.","Grandma can do a backflip on her bike.","My cat wants to be a famous singer."]},
+ {name:"Every letter",tip:"These use every letter of the alphabet!",s:["The quick brown fox jumps over the lazy dog.","Pack my box with five dozen jugs.","How vexingly quick daft zebras jump!","The five boxing wizards jump quickly."]},
+ {name:"Punctuation",tip:"Numbers live on the top row.",s:["On Monday, I ate 3 apples and 2 bananas.","Wow! Did you see that?","\"Hello,\" said the alien. \"Take me to your leader!\"","I scored 10 goals, but Sam scored 12.","Is it 7:30 already? I'm late!"]},
+ {name:"Story",tip:"A whole story! Take your time.",s:["Last Saturday, my friend and I built a huge cardboard rocket. We painted it blue and silver and added a big red button. When we pressed it, nothing happened, but we pretended we flew to Mars anyway. On Mars, we met a friendly alien named Zog who loved ice cream."]},
+ {name:"My sentences",tip:"Your own sentences!",s:[]}
 ];
-let st={lv:1,i:0,best:0,custom:[]};
-let typed="",start=0,errors=0,keys=0,timer=null,finished=false;
-const $=id=>document.getElementById(id),inp=$("hidden");
+const WORDS="cat dog sun fun run hop jump frog star moon fish cake bike ball game play red blue green pink kite tree rain snow duck bear lion zoo pizza robot rocket happy funny space alien dragon monkey banana jelly ninja magic pirate super".split(" ");
+const F={},FN={LP:"left little finger",LR:"left ring finger",LM:"left middle finger",LI:"left pointer finger",RI:"right pointer finger",RM:"right middle finger",RR:"right ring finger",RP:"right little finger",TH:"thumb"};
+const FC={LP:"#ff9aa2",LR:"#ffc48a",LM:"#ffe066",LI:"#9be59b",RI:"#8fd3ff",RM:"#b8a9ff",RR:"#ffa8e0",RP:"#ff8f8f",TH:"#d6d3c8"};
+const set=(f,k)=>[...k].forEach(c=>F[c]=f);
+set("LP","`1qaz");set("LR","2wsx");set("LM","3edc");set("LI","45rtfgvb");set("RI","67yuhjnm");set("RM","8ik,");set("RR","9ol.");set("RP","0-=p[];'/");F[" "]="TH";
+const SH={"!":"1","@":"2","#":"3","$":"4","%":"5","^":"6","&":"7","*":"8","(":"9",")":"0","_":"-","+":"=",":":";",'"':"'","<":",",">":".","?":"/"};
+const base=c=>/[A-Z]/.test(c)?[c.toLowerCase(),1]:SH[c]?[SH[c],1]:[c,0];
+const ROWS=["1234567890-=","qwertyuiop","asdfghjkl;'","zxcvbnm,./"];
+const $=id=>document.getElementById(id);
 const esc=c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]||c;
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 
-function cur(){const L=LEVELS[st.lv].s;return L.length?L[st.i%L.length]:"Add your own sentences below first."}
+let st={tab:"practice",lv:0,i:0,best:0,custom:[],stars:{},hist:{},done:0,gBest:0,name:"",sound:true,kb:true};
+try{const s=JSON.parse(localStorage.getItem("typing-quest")||"null");if(s)st={...st,...s};else{const o=JSON.parse(localStorage.getItem("typing-kid")||"null");if(o?.custom)st.custom=o.custom}}catch(e){}
+const save=()=>{try{localStorage.setItem("typing-quest",JSON.stringify(st))}catch(e){}};
+
+/* sound */
+let ac;
+function beep(f,d,type="sine",v=.08,when=0){if(!st.sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sndOk=()=>beep(900,.04,"sine",.04),sndBad=()=>beep(160,.15,"square",.05),sndWin=()=>[523,659,784,1047].forEach((f,k)=>beep(f,.18,"triangle",.08,k*.1)),sndPop=()=>{beep(600,.08,"triangle",.1);beep(1200,.06,"sine",.05,.03)};
+
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const cs=Object.values(FC);for(let k=0;k<40;k++){const d=document.createElement("div");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=cs[k%cs.length];d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}}
+
+function mood(m,text){$("mHappy").hidden=m!=="happy";$("mOh").hidden=m!=="oh";$("mSad").hidden=m!=="sad";if(text)$("say").textContent=text}
+
+/* keyboard */
+const KEY={};
+function buildKb(){
+  const mk=(c,lab,cls="")=>`<div class="k ${cls}${c==="f"||c==="j"?" bump":""}" data-c="${esc(c)}" style="background:${FC[F[c]]||FC.TH}">${esc(lab)}</div>`;
+  let h=ROWS.map((r,ri)=>`<div class="kr">${ri===3?`<div class="k wide" data-c="LSHIFT" style="background:${FC.LP}">Shift</div>`:""}${[...r].map(c=>mk(c,c.toUpperCase())).join("")}${ri===3?`<div class="k wide" data-c="RSHIFT" style="background:${FC.RP}">Shift</div>`:""}</div>`).join("");
+  h+=`<div class="kr"><div class="k space" data-c=" " style="background:${FC.TH}">space</div></div>`;
+  $("kb").innerHTML=h;
+  $("kb").querySelectorAll(".k").forEach(e=>KEY[e.dataset.c]=e);
+  $("legend").innerHTML=Object.keys(FN).map(f=>`<span><i style="background:${FC[f]}"></i>${FN[f]}</span>`).join("");
+}
+function showNext(c){
+  document.querySelectorAll(".k.next").forEach(e=>e.classList.remove("next"));
+  if(c==null){$("hint").innerHTML="";return}
+  const [b,sh]=base(c),f=F[b]||"TH";
+  KEY[b]?.classList.add("next");
+  let txt=b===" "?"<b>Space</b> – use your thumb":`<b>${esc(b.toUpperCase())}</b> – ${FN[f]}`;
+  if(sh){const left=f[0]==="L";KEY[left?"RSHIFT":"LSHIFT"]?.classList.add("next");txt+=` + hold <b>Shift</b> with your ${left?"right":"left"} little finger`}
+  $("hint").innerHTML="Next key: "+txt;
+}
+function flash(k){const [b]=base(k);const e=KEY[b];if(e){e.classList.add("hit");setTimeout(()=>e.classList.remove("hit"),90)}}
+
+/* lessons */
+let typed="",start=0,errors=0,keys=0,streak=0,timer=null,finished=false,inp=$("hidden");
+LEVELS[8].s=st.custom;
+const cur=()=>{const L=LEVELS[st.lv].s;return L.length?L[st.i%L.length]:"Add your own sentences in My progress."};
+const lvStars=l=>Object.values(st.stars[l]||{}).reduce((a,b)=>a+b,0);
+const allStars=()=>Object.keys(st.stars).reduce((a,l)=>a+lvStars(l),0);
 function renderLevels(){
-  LEVELS[6].s=st.custom;
-  $("levels").innerHTML=LEVELS.map((l,k)=>`<button data-k="${k}" aria-pressed="${k===st.lv}">${l.name}</button>`).join("");
+  $("levels").innerHTML=LEVELS.map((l,k)=>`<button data-k="${k}" aria-pressed="${k===st.lv}">${k+1}. ${l.name}<small>★${lvStars(k)}</small></button>`).join("");
+  $("totalStars").textContent=allStars();
+  $("hello").textContent="Hi, "+(st.name||"player")+"!";
 }
 function render(){
   const t=cur();
-  $("text").innerHTML=[...t].map((c,k)=>{
-    let cls=k<typed.length?(typed[k]===c?"ok":"bad"):(k===typed.length?"cur":"todo");
-    return `<span class="${cls}">${c===" "?"&nbsp;":esc(c)}</span>`}).join("")+(typed.length>=t.length?"":"");
+  $("text").innerHTML=[...t].map((c,k)=>`<span class="${k<typed.length?(typed[k]===c?"ok":"bad"):k===typed.length?"cur":"todo"}">${c===" "?"&nbsp;":esc(c)}</span>`).join("");
   const L=LEVELS[st.lv].s.length||1;
-  $("lvlName").textContent="Level "+LEVELS[st.lv].name;
-  $("count").textContent=`Sentence ${st.i%L+1} of ${L}`;
-  $("best").textContent=st.best?st.best+" wpm":"–";
+  $("lvlName").textContent="Lesson "+(st.lv+1)+": "+LEVELS[st.lv].name;
+  $("count").textContent=(st.i%L+1)+" of "+L;
+  $("best").textContent=st.best||"–";
+  $("streak").textContent=streak;
+  showNext(finished?null:t[typed.length]);
   stats();
 }
 function stats(){
-  const secs=start?((Date.now()-start)/1000):0;
-  const correct=[...typed].filter((c,k)=>c===cur()[k]).length;
-  const wpm=secs>1?Math.round((correct/5)/(secs/60)):0;
-  const acc=keys?Math.max(0,Math.round((keys-errors)/keys*100)):100;
-  $("wpm").textContent=wpm;$("acc").textContent=acc+"%";$("time").textContent=Math.round(secs)+"s";
+  const secs=start?(Date.now()-start)/1000:0,t=cur();
+  const correct=[...typed].filter((c,k)=>c===t[k]).length;
+  const wpm=secs>1?Math.round(correct/5/(secs/60)):0,acc=keys?Math.max(0,Math.round((keys-errors)/keys*100)):100;
+  $("wpm").textContent=wpm;$("acc").textContent=acc+"%";
   return {wpm,acc};
 }
-function reset(){typed="";start=0;errors=0;keys=0;finished=false;clearInterval(timer);inp.value="";$("done").classList.remove("show");$("hint").style.display="";render();save()}
+function reset(){typed="";start=0;errors=0;keys=0;streak=0;finished=false;clearInterval(timer);inp.value="";$("done").classList.remove("show");mood("happy",LEVELS[st.lv].tip);render();save()}
 function finish(){
   finished=true;clearInterval(timer);
-  const {wpm,acc}=stats();
-  const n=acc>=98?3:acc>=90?2:1;
-  $("stars").textContent="★".repeat(n)+"☆".repeat(3-n);
+  const {wpm,acc}=stats(),n=acc>=97?3:acc>=88?2:1;
+  const ls=st.stars[st.lv]=st.stars[st.lv]||{};const key=st.i%(LEVELS[st.lv].s.length||1);ls[key]=Math.max(ls[key]||0,n);
   const nb=wpm>st.best;if(nb)st.best=wpm;
-  $("msg").textContent=nb?"New best speed! 🎉":acc>=98?"Perfect typing!":acc>=90?"Great job!":"Good try – go slower for fewer mistakes.";
-  $("best").textContent=st.best+" wpm";
-  $("done").classList.add("show");$("next").focus();save();
+  const h=st.hist[today()]=st.hist[today()]||{best:0,acc:0,n:0};h.best=Math.max(h.best,wpm);h.acc+=acc;h.n++;st.done++;
+  $("stars").textContent="★".repeat(n)+"☆".repeat(3-n);
+  mood("happy",nb&&st.done>1?`New record: ${wpm} words per minute!`:n===3?"Perfect! You're a typing star!":n===2?"Great job! Try for 3 stars?":"Good try! Go slower to make fewer mistakes.");
+  if(n===3||nb){sndWin();confetti()}else beep(660,.15,"triangle");
+  $("done").classList.add("show");renderLevels();render();save();
 }
+inp.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();if(finished)go(1);return}
+  if(e.key.length===1)flash(e.key);
+});
 inp.addEventListener("input",()=>{
   if(finished){inp.value=typed;return}
   const t=cur(),v=inp.value.slice(0,t.length);
-  if(!start&&v.length){start=Date.now();timer=setInterval(stats,250);$("hint").style.display="none"}
-  if(v.length>typed.length){for(let k=typed.length;k<v.length;k++){keys++;if(v[k]!==t[k])errors++}}
+  if(!start&&v.length){start=Date.now();timer=setInterval(stats,250)}
+  if(v.length>typed.length)for(let k=typed.length;k<v.length;k++){keys++;if(v[k]!==t[k]){errors++;streak=0;sndBad();mood("oh","Oops! Press Backspace and look for the glowing key.")}else{streak++;sndOk();if(streak===20||streak===50)mood("happy",streak+" in a row! You're on fire!");else if(v.length===k+1&&$("mOh").hidden===false)mood("happy","That's it!")}}
   typed=v;inp.value=v;render();
   if(typed===t)finish();
 });
-inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(finished)go(1)}});
 function go(d){const L=LEVELS[st.lv].s.length||1;st.i=(st.i+d+L)%L;reset();inp.focus()}
 $("board").addEventListener("click",e=>{if(!e.target.closest("button"))inp.focus()});
 $("levels").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.lv=+b.dataset.k;st.i=0;renderLevels();reset();inp.focus()});
 $("next").onclick=()=>go(1);$("skip").onclick=()=>go(1);$("prev").onclick=()=>go(-1);
 $("again").onclick=()=>{reset();inp.focus()};
-$("shuffle").onclick=()=>{const L=LEVELS[st.lv].s.length||1;st.i=Math.floor(Math.random()*L);reset();inp.focus()};
-$("saveCustom").onclick=()=>{st.custom=$("custom").value.split("\n").map(s=>s.trim()).filter(Boolean);st.lv=6;st.i=0;renderLevels();reset();inp.focus()};
-function save(){try{localStorage.setItem("typing-kid",JSON.stringify(st))}catch(e){}}
-function boot(d){
-  try{const s=JSON.parse(localStorage.getItem("typing-kid")||"null");if(s)st={...st,...s}}catch(e){}
-  if(d&&d.lv!=null)st={...st,...d};
-  $("custom").value=st.custom.join("\n");
-  renderLevels();reset();inp.focus();
+$("showKb").onchange=e=>{st.kb=e.target.checked;$("kb").parentElement.hidden=!st.kb;save()};
+
+/* tabs */
+function tab(t){st.tab=t;["practice","game","progress"].forEach(x=>$(x).hidden=x!==t);$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));if(t==="progress")renderProgress();if(t==="practice")inp.focus();if(t!=="game")endGame(true);save()}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)});
+$("sound").onclick=()=>{st.sound=!st.sound;$("sound").textContent=st.sound?"Sound on":"Sound off";$("sound").setAttribute("aria-pressed",st.sound);save()};
+
+/* balloon game */
+let balloons=[],gRun=false,gScore=0,gLives=3,gT=60,gLast=0,gSpawn=0,gTick=null,raf=0;
+const COLORS=Object.values(FC).slice(0,8);
+function spawn(){
+  const sky=$("sky"),w=sky.clientWidth,word=WORDS[Math.floor(Math.random()*WORDS.length)];
+  const el=document.createElement("div");el.className="balloon";el.textContent=word;el.style.background=COLORS[Math.floor(Math.random()*COLORS.length)];
+  const b={el,word,x:Math.random()*Math.max(0,w-100),y:sky.clientHeight,sp:30+Math.random()*25+(60-gT)*1.2};
+  el.style.left=b.x+"px";el.style.top=b.y+"px";sky.appendChild(el);balloons.push(b);
 }
-boot({});
+function loop(ts){
+  if(!gRun)return;const dt=Math.min(.05,(ts-(gLast||ts))/1000);gLast=ts;
+  gSpawn-=dt;if(gSpawn<=0){spawn();gSpawn=Math.max(.9,2.2-(60-gT)*.022)}
+  for(const b of [...balloons]){b.y-=b.sp*dt;b.el.style.top=b.y+"px";if(b.y<-120){b.el.remove();balloons.splice(balloons.indexOf(b),1);gLives--;beep(200,.2,"sawtooth",.04);$("gLives").textContent="♥".repeat(Math.max(0,gLives))+"♡".repeat(3-Math.max(0,gLives));if(gLives<=0)return endGame()}}
+  raf=requestAnimationFrame(loop);
+}
+function startGame(){
+  balloons.forEach(b=>b.el.remove());balloons=[];gScore=0;gLives=3;gT=60;gLast=0;gSpawn=0;gRun=true;
+  $("gScore").textContent=0;$("gTime").textContent=60;$("gLives").textContent="♥♥♥";$("gOver").hidden=true;$("gin").value="";$("gin").focus();
+  clearInterval(gTick);gTick=setInterval(()=>{gT--;$("gTime").textContent=gT;if(gT<=0)endGame()},1000);
+  raf=requestAnimationFrame(loop);
+}
+function endGame(quiet){
+  if(!gRun)return;gRun=false;clearInterval(gTick);cancelAnimationFrame(raf);
+  if(quiet){balloons.forEach(b=>b.el.remove());balloons=[];$("gOver").hidden=false;return}
+  const nb=gScore>st.gBest;if(nb)st.gBest=gScore;save();
+  $("gBest").textContent=st.gBest;
+  $("gTitle").textContent=nb?"New high score!":"Game over!";
+  $("gMsg").textContent=`You scored ${gScore} points.`+(nb?" Amazing!":` Your best is ${st.gBest}.`);
+  $("gStart").textContent="Play again";$("gOver").hidden=false;if(nb){sndWin();confetti()}
+}
+$("gStart").onclick=startGame;
+$("gin").addEventListener("input",e=>{
+  const v=e.target.value.trim().toLowerCase();
+  balloons.forEach(b=>b.el.classList.toggle("match",!!v&&b.word.startsWith(v)));
+  const hit=balloons.find(b=>b.word===v);
+  if(hit&&gRun){gScore+=hit.word.length;$("gScore").textContent=gScore;hit.el.classList.add("pop");hit.el.classList.remove("match");balloons.splice(balloons.indexOf(hit),1);setTimeout(()=>hit.el.remove(),260);sndPop();e.target.value=""}
+});
+$("gin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!gRun)startGame()});
+
+/* progress */
+function renderProgress(){
+  $("pname").value=st.name;$("pStars").textContent=allStars();$("pBest").textContent=st.best||"–";$("pDone").textContent=st.done;$("pGame").textContent=st.gBest;
+  $("pLevels").innerHTML=LEVELS.map((l,k)=>{const max=(l.s.length||0)*3,s=lvStars(k);return max?`<div class="lv"><span>${k+1}. ${esc(l.name)}</span><div class="bar"><i style="width:${s/max*100}%"></i></div><span>★ ${s}/${max}</span></div>`:""}).join("");
+  const days=Object.keys(st.hist).sort().reverse();
+  $("pHist").innerHTML=days.length?`<table><thead><tr><th>Day</th><th>Best speed</th><th>Accuracy</th><th>Sentences</th></tr></thead><tbody>${days.map(d=>{const h=st.hist[d];return `<tr><td>${new Date(d+"T12:00").toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})}</td><td>${h.best} wpm</td><td>${Math.round(h.acc/h.n)}%</td><td>${h.n}</td></tr>`}).join("")}</tbody></table>`:`<p class="hint">Finish a sentence in Lessons and your speed shows up here.</p>`;
+  $("custom").value=st.custom.join("\n");
+}
+$("pname").addEventListener("input",e=>{st.name=e.target.value.trim();renderLevels();save()});
+$("saveCustom").onclick=()=>{st.custom=$("custom").value.split("\n").map(s=>s.trim()).filter(Boolean);LEVELS[8].s=st.custom;st.lv=8;st.i=0;save();tab("practice");renderLevels();reset()};
+$("resetBtn").onclick=()=>{$("resetAsk").hidden=false};
+$("resetNo").onclick=()=>{$("resetAsk").hidden=true};
+$("resetYes").onclick=()=>{st={...st,best:0,stars:{},hist:{},done:0,gBest:0,lv:0,i:0};$("resetAsk").hidden=true;save();renderProgress();renderLevels();reset();$("gBest").textContent=0};
+
+/* boot */
+buildKb();
+$("showKb").checked=st.kb;$("kb").parentElement.hidden=!st.kb;
+$("sound").textContent=st.sound?"Sound on":"Sound off";$("sound").setAttribute("aria-pressed",st.sound);
+$("gBest").textContent=st.gBest;
+renderLevels();reset();tab(st.tab==="game"?"practice":st.tab);
 }
 </script>
 </body>
