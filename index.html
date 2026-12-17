@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing practice</title>
+<meta name="claude:search" content="A bright, kid-friendly typing practice page. A sentence appears in big letters and each letter turns green or red as you type it, with speed in words per minute, accuracy and stars shown after every sentence. Six levels go from home-row letters to silly sentences, alphabet sentences, punctuation and a short paragraph, and you can add your own sentences. Similar to a typing tutor or typing speed test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Atkinson+Hyperlegible+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#17153b);--card:light-dark(#fffdf5,#232058);--ink:light-dark(#1b1940,#f6f3ff);--soft:light-dark(#6b6790,#aaa5d6);--ok:light-dark(#0f8a4f,#4ee59a);--bad:light-dark(#e23d4b,#ff6b78);--acc:light-dark(#3b2bd9,#ffd23f);--accInk:light-dark(#fff,#17153b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:4px 0 14px;font-weight:600}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.levels button,.btn{font:inherit;font-weight:500;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.levels button[aria-pressed=true],.btn.main{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--bad);outline-offset:3px}
+.board{background:var(--card);border-radius:28px;padding:clamp(20px,4vw,44px);box-shadow:0 10px 0 rgba(0,0,0,.15);cursor:text;position:relative}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--soft);font-size:15px;margin-bottom:14px}
+#text{font:500 clamp(24px,4.4vw,40px)/1.6 "Atkinson Hyperlegible Mono",ui-monospace,monospace;word-break:normal;overflow-wrap:break-word;letter-spacing:.02em;min-height:3.2em}
+#text span{border-radius:6px;transition:background .1s}
+#text .ok{color:var(--ok)}
+#text .bad{color:#fff;background:var(--bad)}
+#text .todo{color:var(--soft)}
+#text .cur{background:var(--acc);color:var(--accInk);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){#text .cur{animation:none}}
+#hidden{position:absolute;opacity:0;left:0;top:0;width:1px;height:1px;font-size:16px}
+.hint{margin-top:14px;color:var(--soft);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stat{background:var(--card);border-radius:20px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(26px,5vw,38px);line-height:1.1;font-weight:600}
+.stat span{color:var(--soft);font-size:14px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.done{display:none;margin-top:18px;align-items:center;gap:12px;flex-wrap:wrap}
+.done.show{display:flex}
+.stars{font-size:34px;letter-spacing:4px;color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details{margin-top:22px;background:var(--card);border-radius:20px;padding:14px 18px}
+summary{cursor:pointer;font-weight:500;min-height:30px}
+textarea{width:100%;font:16px/1.5 Fredoka,system-ui,sans-serif;border-radius:14px;border:2px solid var(--soft);padding:10px;margin:10px 0;background:transparent;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>Typing practice</h1>
+<div class="levels" id="levels" role="group" aria-label="Choose a level"></div>
+
+<div class="board" id="board">
+  <div class="meta"><span id="lvlName"></span><span id="count"></span></div>
+  <div id="text" aria-live="polite"></div>
+  <textarea id="hidden" aria-label="Type the sentence here" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+  <div class="hint" id="hint">Click here and start typing. The timer starts on your first key.</div>
+  <div class="done" id="done">
+    <span class="stars" id="stars"></span>
+    <span id="msg"></span>
+    <button class="btn main" id="next">Next sentence →</button>
+    <button class="btn" id="again">Try again</button>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b id="wpm">0</b><span>words per minute</span></div>
+  <div class="stat"><b id="acc">100%</b><span>accuracy</span></div>
+  <div class="stat"><b id="time">0s</b><span>time</span></div>
+  <div class="stat"><b id="best">–</b><span>best speed today</span></div>
+</div>
+
+<div class="row">
+  <button class="btn" id="prev">← Previous</button>
+  <button class="btn" id="skip">Skip →</button>
+  <button class="btn" id="shuffle">Random sentence</button>
+</div>
+
+<details>
+  <summary>Add your own sentences</summary>
+  <p style="margin:8px 0 0;color:var(--soft);font-size:15px">Write one sentence per line. They appear under “My sentences”.</p>
+  <textarea id="custom" rows="4" placeholder="The purple dragon ate ten pizzas."></textarea>
+  <button class="btn main" id="saveCustom">Use my sentences</button>
+</details>
+</main>
+
+<script>
+{
+const LEVELS=[
+ {name:"1 · Home row",s:["a sad lad","ask dad","a fall","all lads ask dad","a sad dad falls","dad asks a lass","flash all jars","salad has a dash of salt"]},
+ {name:"2 · Easy",s:["I like to play games.","The cat is on the mat.","My dog can run fast.","We went to the park today.","I have a red bike.","The sun is hot and bright.","Can you see the big tree?","My mum makes the best pizza."]},
+ {name:"3 · Silly",s:["The purple dragon ate ten pizzas.","A monkey stole my left sock.","My teacher is secretly a robot.","The banana slipped on a banana.","A giant frog is playing football.","Grandma can do a backflip on her bike.","My cat wants to be a famous singer.","The shark was afraid of the little fish."]},
+ {name:"4 · Every letter",s:["The quick brown fox jumps over the lazy dog.","Pack my box with five dozen jugs.","How vexingly quick daft zebras jump!","Jackdaws love my big sphinx of quartz.","The five boxing wizards jump quickly."]},
+ {name:"5 · Punctuation",s:["On Monday, I ate 3 apples and 2 bananas.","Wow! Did you see that?","\"Hello,\" said the alien. \"Take me to your leader!\"","I scored 10 goals, but Sam scored 12.","My birthday is on the 5th of June.","Is it 7:30 already? I'm late!","We need eggs, milk, bread and cheese."]},
+ {name:"6 · Paragraph",s:["Last Saturday, my friend and I built a huge cardboard rocket. We painted it blue and silver and added a big red button. When we pressed it, nothing happened, but we pretended we flew to Mars anyway. On Mars, we met a friendly alien named Zog who loved ice cream."]},
+ {name:"My sentences",s:[]}
+];
+let st={lv:1,i:0,best:0,custom:[]};
+let typed="",start=0,errors=0,keys=0,timer=null,finished=false;
+const $=id=>document.getElementById(id),inp=$("hidden");
+const esc=c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]||c;
+
+function cur(){const L=LEVELS[st.lv].s;return L.length?L[st.i%L.length]:"Add your own sentences below first."}
+function renderLevels(){
+  LEVELS[6].s=st.custom;
+  $("levels").innerHTML=LEVELS.map((l,k)=>`<button data-k="${k}" aria-pressed="${k===st.lv}">${l.name}</button>`).join("");
+}
+function render(){
+  const t=cur();
+  $("text").innerHTML=[...t].map((c,k)=>{
+    let cls=k<typed.length?(typed[k]===c?"ok":"bad"):(k===typed.length?"cur":"todo");
+    return `<span class="${cls}">${c===" "?"&nbsp;":esc(c)}</span>`}).join("")+(typed.length>=t.length?"":"");
+  const L=LEVELS[st.lv].s.length||1;
+  $("lvlName").textContent="Level "+LEVELS[st.lv].name;
+  $("count").textContent=`Sentence ${st.i%L+1} of ${L}`;
+  $("best").textContent=st.best?st.best+" wpm":"–";
+  stats();
+}
+function stats(){
+  const secs=start?((Date.now()-start)/1000):0;
+  const correct=[...typed].filter((c,k)=>c===cur()[k]).length;
+  const wpm=secs>1?Math.round((correct/5)/(secs/60)):0;
+  const acc=keys?Math.max(0,Math.round((keys-errors)/keys*100)):100;
+  $("wpm").textContent=wpm;$("acc").textContent=acc+"%";$("time").textContent=Math.round(secs)+"s";
+  return {wpm,acc};
+}
+function reset(){typed="";start=0;errors=0;keys=0;finished=false;clearInterval(timer);inp.value="";$("done").classList.remove("show");$("hint").style.display="";render();save()}
+function finish(){
+  finished=true;clearInterval(timer);
+  const {wpm,acc}=stats();
+  const n=acc>=98?3:acc>=90?2:1;
+  $("stars").textContent="★".repeat(n)+"☆".repeat(3-n);
+  const nb=wpm>st.best;if(nb)st.best=wpm;
+  $("msg").textContent=nb?"New best speed! 🎉":acc>=98?"Perfect typing!":acc>=90?"Great job!":"Good try – go slower for fewer mistakes.";
+  $("best").textContent=st.best+" wpm";
+  $("done").classList.add("show");$("next").focus();save();
+}
+inp.addEventListener("input",()=>{
+  if(finished){inp.value=typed;return}
+  const t=cur(),v=inp.value.slice(0,t.length);
+  if(!start&&v.length){start=Date.now();timer=setInterval(stats,250);$("hint").style.display="none"}
+  if(v.length>typed.length){for(let k=typed.length;k<v.length;k++){keys++;if(v[k]!==t[k])errors++}}
+  typed=v;inp.value=v;render();
+  if(typed===t)finish();
+});
+inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(finished)go(1)}});
+function go(d){const L=LEVELS[st.lv].s.length||1;st.i=(st.i+d+L)%L;reset();inp.focus()}
+$("board").addEventListener("click",e=>{if(!e.target.closest("button"))inp.focus()});
+$("levels").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.lv=+b.dataset.k;st.i=0;renderLevels();reset();inp.focus()});
+$("next").onclick=()=>go(1);$("skip").onclick=()=>go(1);$("prev").onclick=()=>go(-1);
+$("again").onclick=()=>{reset();inp.focus()};
+$("shuffle").onclick=()=>{const L=LEVELS[st.lv].s.length||1;st.i=Math.floor(Math.random()*L);reset();inp.focus()};
+$("saveCustom").onclick=()=>{st.custom=$("custom").value.split("\n").map(s=>s.trim()).filter(Boolean);st.lv=6;st.i=0;renderLevels();reset();inp.focus()};
+function save(){try{localStorage.setItem("typing-kid",JSON.stringify(st))}catch(e){}}
+function boot(d){
+  try{const s=JSON.parse(localStorage.getItem("typing-kid")||"null");if(s)st={...st,...s}}catch(e){}
+  if(d&&d.lv!=null)st={...st,...d};
+  $("custom").value=st.custom.join("\n");
+  renderLevels();reset();inp.focus();
+}
+boot({});
+}
+</script>
+</body>
+</html>
