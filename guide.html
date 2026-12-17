@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to type – the full guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd23f;--card:#fffdf5;--ink:#1b1940;--soft:#6b6790;--acc:#3b2bd9;--bad:#e23d4b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:8px 0 10px;font-weight:600}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 10px;font-weight:600}
+h3{margin:14px 0 4px;font-size:19px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin-bottom:8px}
+.toc a{flex:none;background:var(--card);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--ink);font-size:15px}
+@media(min-width:900px){.toc{position:sticky;top:0;background:var(--bg);z-index:2}}
+section{background:var(--card);border-radius:26px;padding:clamp(18px,3.5vw,34px);margin:16px 0;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.step{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;margin-right:10px;vertical-align:4px}
+ul,ol{margin:0 0 10px;padding-left:22px}li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tip{background:#fff3c4;border-radius:16px;padding:12px 16px;margin:10px 0}
+.no{background:#ffe1e4}
+/* keyboard */
+.kb{display:grid;gap:6px;margin:14px 0;user-select:none}
+.kr{display:flex;gap:6px;justify-content:center}
+.k{flex:1 1 0;max-width:56px;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font:600 clamp(11px,2.2vw,18px)/1 Fredoka,sans-serif;color:#1b1940;position:relative;cursor:pointer;border:0;padding:0}
+.k.wide{max-width:110px;flex-grow:1.8;aspect-ratio:auto}
+.k.space{max-width:380px;flex-grow:7;aspect-ratio:auto;height:clamp(30px,5vw,52px)}
+.k.bump::after{content:"";position:absolute;bottom:16%;width:30%;height:3px;border-radius:2px;background:#1b1940}
+.k.home{outline:3px solid var(--ink)}
+.k.dim{opacity:.25}
+@media(max-width:560px){.kb,.kr{gap:3px}.k{border-radius:6px}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.legend button{font:500 14px Fredoka,sans-serif;border:2px solid transparent;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;color:#1b1940}
+.legend button[aria-pressed=true]{border-color:var(--ink)}
+#which{text-align:center;font-weight:600;min-height:1.6em;font-size:19px}
+/* hands */
+.hands{display:block;width:100%;max-width:560px;margin:8px auto}
+.homekeys{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.homekeys div{text-align:center;font-size:13px;color:var(--soft);width:62px}
+.homekeys b{display:grid;place-items:center;height:52px;border-radius:10px;font-size:22px;color:#1b1940;margin-bottom:4px}
+.homekeys .gap{width:30px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #ece6cf;vertical-align:top}
+th{color:var(--soft);font-weight:500;font-size:14px}
+.bars div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.bars i{display:block;height:22px;border-radius:8px;background:var(--acc);color:#fff;font-style:normal;font-size:13px;padding-left:8px;line-height:22px;white-space:nowrap}
+.check label{display:flex;gap:10px;align-items:center;min-height:40px}
+.check input{width:22px;height:22px}
+:focus-visible{outline:3px solid var(--bad);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <h1>How to type with all ten fingers</h1>
+  <a class="btn" href="./">Go practise →</a>
+</div>
+<p>This is called <b>touch typing</b>: every finger has its own keys, so you can type fast without looking at the keyboard. Learn it one step at a time.</p>
+
+<nav class="toc">
+  <a href="#sit">1. Sit right</a><a href="#home">2. Home row</a><a href="#map">3. Finger map</a><a href="#thumbs">4. Space</a><a href="#reach">5. Reaching</a><a href="#shift">6. Capitals</a><a href="#look">7. Don't look</a><a href="#rules">8. Golden rules</a><a href="#plan">9. Practice plan</a><a href="#check">10. Checklist</a>
+</nav>
+
+<section id="sit">
+  <h2><span class="step">1</span>Sit like a typing pro</h2>
+  <div class="grid">
+    <ul>
+      <li><b>Back straight</b>, bottom at the back of the chair.</li>
+      <li><b>Feet flat</b> on the floor (or on a box if they don't reach).</li>
+      <li><b>Elbows</b> bent like an L, close to your body.</li>
+    </ul>
+    <ul>
+      <li><b>Wrists up</b> – don't rest them on the desk while typing.</li>
+      <li><b>Fingers curved</b>, like holding a small ball.</li>
+      <li><b>Eyes</b> on the screen, about an arm's length away.</li>
+    </ul>
+  </div>
+  <div class="tip">Press keys <b>lightly</b> with your fingertips – no need to bang them!</div>
+</section>
+
+<section id="home">
+  <h2><span class="step">2</span>The home row – your fingers' home</h2>
+  <p>Your fingers always start here and always come back here after pressing another key.</p>
+  <svg class="hands" viewBox="0 0 560 200" role="img" aria-label="Two hands with each finger coloured and its home key written on it">
+    <g id="handsG"></g>
+  </svg>
+  <div class="homekeys" id="homekeys"></div>
+  <div class="tip"><b>Feel the bumps!</b> The <b>F</b> and <b>J</b> keys have little bumps. Put your pointer fingers on them – now you can find home without looking.</div>
+  <h3>Try it now</h3>
+  <ol>
+    <li>Close your eyes.</li>
+    <li>Find the bumps on F and J with your pointer fingers.</li>
+    <li>Let the other fingers fall onto A S D and K L ;</li>
+    <li>Rest your thumbs on the space bar. Open your eyes – are you right?</li>
+  </ol>
+</section>
+
+<section id="map">
+  <h2><span class="step">3</span>The finger map – which finger presses which key</h2>
+  <p>Each colour is one finger. <b>Tap a finger name</b> to see its keys, or <b>tap a key</b> to see which finger presses it.</p>
+  <div class="legend" id="legend"></div>
+  <div class="kb" id="kb"></div>
+  <div id="which" aria-live="polite">Tap a key!</div>
+  <table>
+    <thead><tr><th>Finger</th><th>Left hand</th><th>Right hand</th></tr></thead>
+    <tbody>
+      <tr><td>Pointer (strongest – does the most!)</td><td>4 5 R T F G V B</td><td>6 7 Y U H J N M</td></tr>
+      <tr><td>Middle</td><td>3 E D C</td><td>8 I K ,</td></tr>
+      <tr><td>Ring</td><td>2 W S X</td><td>9 O L .</td></tr>
+      <tr><td>Little</td><td>1 Q A Z, left Shift</td><td>0 P ; ' / , right Shift, Enter, Backspace</td></tr>
+      <tr><td>Thumbs</td><td colspan="2">Space bar</td></tr>
+    </tbody>
+  </table>
+  <div class="tip">Every finger presses the keys in its own <b>slanted column</b>: the key above, home, and the key below.</div>
+</section>
+
+<section id="thumbs">
+  <h2><span class="step">4</span>Space bar and Enter</h2>
+  <ul>
+    <li><b>Space:</b> tap it with your thumb. Pick one thumb (most people use the right) and keep using it.</li>
+    <li><b>Enter:</b> reach with your <b>right little finger</b>, then go back to ; at home.</li>
+    <li><b>Backspace:</b> right little finger reaches up, then back home.</li>
+  </ul>
+</section>
+
+<section id="reach">
+  <h2><span class="step">5</span>Reaching up and down</h2>
+  <p>To press a key that isn't on the home row, <b>only one finger moves</b>. The others stay home.</p>
+  <div class="grid">
+    <div><h3>Reaching up</h3><p>Example: to press <b>E</b>, your left middle finger moves up from D, presses E, and comes straight back to D.</p></div>
+    <div><h3>Reaching down</h3><p>Example: to press <b>N</b>, your right pointer moves down-left from J, presses N, and comes back to J.</p></div>
+  </div>
+  <div class="tip">Say it in your head: <b>“Reach – press – home.”</b></div>
+</section>
+
+<section id="shift">
+  <h2><span class="step">6</span>Capital letters and symbols</h2>
+  <p>Use the <b>Shift key on the opposite side</b> from the letter.</p>
+  <div class="grid">
+    <div><h3>Left-hand letter → right Shift</h3><p>Capital <b>A</b>: hold right Shift with your right little finger, press A with your left little finger.</p></div>
+    <div><h3>Right-hand letter → left Shift</h3><p>Capital <b>J</b>: hold left Shift with your left little finger, press J with your right pointer.</p></div>
+  </div>
+  <p>Symbols work the same way: <b>!</b> is Shift + 1, <b>?</b> is Shift + /, <b>:</b> is Shift + ;</p>
+  <div class="tip no">Don't use Caps Lock for capitals – it's for SHOUTING whole words.</div>
+</section>
+
+<section id="look">
+  <h2><span class="step">7</span>Don't look at your fingers</h2>
+  <p>This is the hardest part – and the most important. Looking down slows you down forever.</p>
+  <ul>
+    <li>Look at the <b>screen</b> – the practice page shows the next key lit up.</li>
+    <li>Lost? Feel for the <b>bumps on F and J</b> instead of looking.</li>
+    <li>Trick: put a small cloth or paper over your hands while you practise.</li>
+  </ul>
+</section>
+
+<section id="rules">
+  <h2><span class="step">8</span>Golden rules</h2>
+  <div class="grid">
+    <div class="tip">✔ <b>Right before fast.</b> Speed comes by itself when you stop making mistakes.</div>
+    <div class="tip">✔ <b>Keep a steady beat</b> – like a clock: tap, tap, tap.</div>
+    <div class="tip">✔ <b>Always go back home</b> after every key.</div>
+    <div class="tip">✔ <b>Little and often:</b> 10 minutes every day beats 1 hour once a week.</div>
+    <div class="tip no">✘ Don't type with only two fingers – even if it feels faster now.</div>
+    <div class="tip no">✘ Don't rush. If you make lots of mistakes, slow down.</div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2><span class="step">9</span>Practice plan</h2>
+  <table>
+    <thead><tr><th>Week</th><th>Learn</th><th>Practise levels</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Sitting right + home row</td><td>1–20</td></tr>
+      <tr><td>2</td><td>Top row</td><td>21–30</td></tr>
+      <tr><td>3</td><td>Bottom row</td><td>31–40</td></tr>
+      <tr><td>4</td><td>Words and easy sentences</td><td>41–55</td></tr>
+      <tr><td>5</td><td>Capitals with Shift</td><td>56–70</td></tr>
+      <tr><td>6</td><td>Longer sentences</td><td>71–85</td></tr>
+      <tr><td>7+</td><td>Numbers, punctuation, every letter</td><td>86–100</td></tr>
+    </tbody>
+  </table>
+  <h3>How fast is fast? (words per minute)</h3>
+  <div class="bars">
+    <div><span>Just starting</span><i style="width:15%">5–10</i></div>
+    <div><span>Getting good</span><i style="width:35%">15–25</i></div>
+    <div><span>Great</span><i style="width:60%">30–40</i></div>
+    <div><span>Super fast</span><i style="width:100%">50+</i></div>
+  </div>
+  <p style="color:var(--soft);font-size:15px">Don't worry if you get slower at first when you switch to ten fingers. That's normal – in a few weeks you'll be faster than ever.</p>
+</section>
+
+<section id="check">
+  <h2><span class="step">10</span>Before you start – checklist</h2>
+  <div class="check">
+    <label><input type="checkbox"> I'm sitting up straight, feet flat</label>
+    <label><input type="checkbox"> My wrists are up, fingers curved</label>
+    <label><input type="checkbox"> My pointer fingers are on the bumps (F and J)</label>
+    <label><input type="checkbox"> My thumbs are on the space bar</label>
+    <label><input type="checkbox"> My eyes are on the screen</label>
+  </div>
+  <p style="margin-top:14px"><a class="btn" href="./">Ready! Start typing →</a></p>
+</section>
+</main>
+
+<script>
+{
+const FN={LP:"Left little",LR:"Left ring",LM:"Left middle",LI:"Left pointer",RI:"Right pointer",RM:"Right middle",RR:"Right ring",RP:"Right little",TH:"Thumbs"};
+const FC={LP:"#ff9aa2",LR:"#ffc48a",LM:"#ffe066",LI:"#9be59b",RI:"#8fd3ff",RM:"#b8a9ff",RR:"#ffa8e0",RP:"#ff8f8f",TH:"#d6d3c8"};
+const F={};const set=(f,k)=>[...k].forEach(c=>F[c]=f);
+set("LP","1qaz");set("LR","2wsx");set("LM","3edc");set("LI","45rtfgvb");set("RI","67yuhjnm");set("RM","8ik,");set("RR","9ol.");set("RP","0p;'/");
+const ROWS=["1234567890","qwertyuiop","asdfghjkl;'","zxcvbnm,./"],HOME="asdfjkl;";
+const $=id=>document.getElementById(id);
+const key=(c,lab,f,cls="")=>`<button class="k ${cls}${c&&HOME.includes(c)?" home":""}${c==="f"||c==="j"?" bump":""}" data-f="${f}" data-l="${lab}" style="background:${FC[f]}">${lab}</button>`;
+$("kb").innerHTML=ROWS.map((r,n)=>`<div class="kr">${n===3?key("","Shift","LP","wide"):""}${[...r].map(c=>key(c,c.toUpperCase(),F[c])).join("")}${n===3?key("","Shift","RP","wide"):""}</div>`).join("")+`<div class="kr">${key(" ","space","TH","space")}</div>`;
+$("legend").innerHTML=Object.keys(FN).map(f=>`<button data-f="${f}" aria-pressed="false" style="background:${FC[f]}">${FN[f]}</button>`).join("");
+const keys=[...document.querySelectorAll(".k")];
+function show(f,label){
+  keys.forEach(k=>k.classList.toggle("dim",!!f&&k.dataset.f!==f));
+  document.querySelectorAll(".legend button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  $("which").textContent=label||"Tap a key!";
+}
+let on=null;
+$("legend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;on=on===b.dataset.f?null:b.dataset.f;show(on,on?FN[on]+(on==="TH"?" press the space bar":" finger presses the bright keys"):"")});
+$("kb").addEventListener("click",e=>{const b=e.target.closest(".k");if(!b)return;on=b.dataset.f;show(on,`${b.dataset.l} → ${FN[on].toLowerCase()} ${on==="TH"?"":"finger"}`)});
+
+/* home row strip */
+const hk=[["a","LP"],["s","LR"],["d","LM"],["f","LI"],null,["j","RI"],["k","RM"],["l","RR"],[";","RP"]];
+$("homekeys").innerHTML=hk.map(x=>x?`<div><b style="background:${FC[x[1]]}">${x[0].toUpperCase()}</b>${FN[x[1]].split(" ")[1]}</div>`:'<div class="gap"></div>').join("");
+
+/* hands drawing */
+const fingers=(ox,dir,ids,labs)=>{
+  const xs=[0,34,68,102],hs=[70,92,100,90];let s="";
+  ids.forEach((id,n)=>{const x=ox+dir*xs[n]-(dir<0?28:0);s+=`<rect x="${x}" y="${150-hs[n]-40}" width="28" height="${hs[n]}" rx="14" fill="${FC[id]}" stroke="#1b1940" stroke-width="2"/><text x="${x+14}" y="${150-hs[n]-16}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="16" fill="#1b1940">${labs[n]}</text>`});
+  const px=dir>0?ox-4:ox-136;
+  s+=`<rect x="${px}" y="100" width="140" height="80" rx="30" fill="#ffe3c8" stroke="#1b1940" stroke-width="2"/>`;
+  const tx=dir>0?ox+130:ox-160;
+  s+=`<rect x="${tx}" y="120" width="30" height="58" rx="15" fill="${FC.TH}" stroke="#1b1940" stroke-width="2" transform="rotate(${dir*-30} ${tx+15} 150)"/>`;
+  return s;
+};
+document.getElementById("handsG").innerHTML=fingers(40,1,["LP","LR","LM","LI"],["A","S","D","F"])+fingers(520,-1,["RP","RR","RM","RI"],[";","L","K","J"]);
+}
+</script>
+</body>
+</html>
